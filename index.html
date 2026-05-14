@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fita Bea 💘</title>
+
+<style>
+:root {
+    --accent: #ff4d6d;
+    --bg-light: #f8d7da;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, var(--bg-light), #ffffff, var(--bg-light));
+    color: #333;
+    overflow-x: hidden; 
+}
+
+/* Secção de Entrada */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.counter-badge {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.intro-title {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-top: 50px;
+    margin-bottom: -20px; /* Puxa o scrapbook um bocadinho para cima */
+    position: relative;
+    z-index: 2;
+}
+
+/* O Mural Espontâneo */
+.scrapbook {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.memory-card {
+    background: white;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.4s ease;
+    position: relative;
+}
+
+.memory-card:nth-child(even) { transform: rotate(3deg); }
+.memory-card:nth-child(odd) { transform: rotate(-2deg); }
+.memory-card:nth-child(3n) { transform: rotate(5deg) translateY(20px); }
+.memory-card:nth-child(4n) { transform: rotate(-4deg) translateY(-10px); }
+
+.memory-card:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 10;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.memory-card img {
+    width: 250px; 
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-card.large img { width: 320px; height: 400px; }
+.memory-card.small img { width: 180px; height: 220px; }
+
+/* Modal com scroll para não cortar o mapa */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh; /* Se for muito alto, cria scroll interior */
+    overflow-y: auto;
+    text-align: center;
+    animation: zoomIn 0.3s;
+}
+
+.modal-content img { width: 100%; border-radius: 3px; }
+.modal-text { padding: 15px; font-style: italic; color: #555; line-height: 1.5; }
+
+/* Mapa no Modal */
+.modal-map {
+    width: 100%;
+    height: 200px;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: none; /* Escondido por defeito, só aparece se houver mapa */
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.btn-spotify {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 30px;
+    background: #1DB954;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.footer-msg {
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 1.2rem;
+    color: #777;
+}
+
+.paw-print {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.2; 
+    z-index: -1;  
+    user-select: none;
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Leitor de Música Invisível (precisas de ter o ficheiro de som na mesma pasta) -->
+<audio id="bgMusic" loop>
+    <!-- Substitui o src pelo caminho de um ficheiro mp3 com a vossa música -->
+    <source src="C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/nossa_musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="paw-print" style="top: 10%; left: 5%; transform: rotate(-15deg);">🐾</div>
+<div class="paw-print" style="top: 25%; right: 8%; transform: rotate(20deg);">🐾</div>
+<div class="paw-print" style="bottom: 15%; left: 10%; transform: rotate(-10deg);">🐾</div>
+<div class="paw-print" style="top: 50%; right: 5%; transform: rotate(45deg);">🐾</div>
+
+<section class="hero">
+    <div class="counter-badge" id="counter">Carregando dias...</div>
+    <h1 style="font-size: 2.5rem; margin: 10px 0;">Parabéns Fofinha 💘</h1>
+    <p style="max-width: 800px; line-height: 1.6;">
+        Fofinha, apesar de não o achares tenho muito orgulho em ti e em tudo o que tu fazes. Valorizo genuinamente o empenho que demonstras em exprimir
+        o melhor de ti mesma em cada ação todos os dias, a toda a hora. Hoje celebras o fim do teu curso, e todo o trabalho árduo que fizeste para chegar até
+        aqui. Mas mais que isso, celebras também todo o esforço individual que fizeste para estar aqui, longe da tua família, da tua casa e dos teus amigos,
+        por um objetivo que tinhas, não é algo fácil, mas sempre o fizeste com sucesso. Espero que leves essa força de vontade contigo para o resto da 
+        tua vida, e que te lembres que és capaz de tudo o que quiseres. Sei que no próximo ano muita coisa vai mudar, mas espero que não mudem os nossos
+        pequenos gestos, as nossas pequenas rotinas, e que continuemos a criar memórias juntos onde quer que a vida nos leve. Sabes que podes contar comigo
+        para tudo que eu vou dar sempre o melhor de mim para te apoiar e ajudar a alcançar os teus objetivos e para te fazer feliz. Amo-te muito :).
+    </p>
+</section>
+
+<!-- Nova Frase -->
+<h2 class="intro-title">Algumas memórias dos últimos anos...</h2>
+
+<section class="scrapbook">
+    <!-- Adicionado o 3º parâmetro: o link do mapa (deixar '' se não quiseres mapa nesta foto) -->
+    <div class="memory-card large" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto1.jpeg', 'O nosso primeiro encontro...', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.123!2d-9.139!3d38.722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzg!5e0!3m2!1spt-PT!2spt!4v1620000000')">
+        <img src="Foto1.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto2.jpeg', 'Sem mapa nesta foto!', '')">
+        <img src="Foto2.jpeg">
+    </div>
+
+    <!-- Repetir a lógica para as outras fotos (adicionei os placeholders de mapa em branco '') -->
+    <div class="memory-card small" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto3.jpeg', 'Memória 3...', '')">
+        <img src="Foto3.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto4.jpeg', 'Memória 4...', '')">
+        <img src="Foto4.jpeg">
+    </div>
+
+    <div class="memory-card large" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto5.jpeg', 'Memória 5...', '')">
+        <img src="Foto5.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto6.jpeg', 'Memória 6...', '')">
+        <img src="Foto6.jpeg">
+    </div>
+
+    <div class="memory-card small" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto7.jpeg', 'Memória 7...', '')">
+        <img src="Foto7.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto8.jpeg', 'Memória 8...', '')">
+        <img src="Foto8.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto9.jpeg', 'Memória 9...', '')">
+        <img src="Foto9.jpeg">
+    </div>
+
+    <div class="memory-card large" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto10.jpeg', 'Memória 10...', '')">
+        <img src="Foto10.jpeg">
+    </div>
+
+    <div class="memory-card small" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto11.jpeg', 'Memória 11...', '')">
+        <img src="Foto11.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto12.jpeg', 'Memória 12...', '')">
+        <img src="Foto12.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto13.jpeg', 'Memória 13...', '')">
+        <img src="Foto13.jpeg">
+    </div>
+
+    <div class="memory-card small" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto14.jpeg', 'Memória 14...', '')">
+        <img src="Foto14.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto15.jpeg', 'Memória 15...', '')">
+        <img src="Foto15.jpeg">
+    </div>
+
+    <div class="memory-card" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto16.jpeg', 'Memória 16...', '')">
+        <img src="Foto16.jpeg">
+    </div>
+
+    <div class="memory-card large" onclick="openModal('C:/Users/dfeve/OneDrive/Ambiente de Trabalho/Fita_Bea/Foto17.jpeg', 'Memória 17...', '')">
+        <img src="Foto17.jpeg">
+    </div>
+    
+</section>
+
+<div class="footer-msg">
+    <p>A minha melhor companhia hoje e sempre :) 💘</p>
+    <a href="https://open.spotify.com/playlist/2sV7EZ9XKARmdCEfzgUCGa?si=4ddfdd6af7334337&pt=925b6d60aad548a791dc2c2d07d4155b" class="btn-spotify" target="_blank">Ouvir a Nossa Playlist no Spotify 🎵</a>
+    <p style="margin-top: 50px; font-size: 0.8rem;">Com todo o meu amor.</p>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <img id="modalImg" src="">
+        <div class="modal-text" id="modalText"></div>
+        <!-- Iframe do Mapa -->
+        <iframe id="modalMap" class="modal-map" src="" allowfullscreen="" loading="lazy"></iframe>
+        
+        <button onclick="closeModal()" style="padding:10px 20px; cursor:pointer; border:none; background:var(--accent); color:white; border-radius:5px;">Fechar</button>
+    </div>
+</div>
+
+<script>
+// Tocar música ao primeiro clique na página (qualquer lado)
+document.body.addEventListener('click', function() {
+    const music = document.getElementById('bgMusic');
+    if (music.paused) {
+        music.play().catch(error => console.log("A reprodução automática falhou:", error));
+    }
+}, { once: true }); // O {once: true} faz com que este evento só dispare no PRIMEIRO clique
+
+// Contador de dias
+const startDate = new Date("2024-06-26");
+const diffDays = Math.floor((new Date() - startDate) / (1000 * 60 * 60 * 24));
+document.getElementById("counter").innerHTML = `${diffDays} dias de nós 💘`;
+
+// Lógica do Modal com Mapa
+function openModal(src, text, mapUrl) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modalText').innerText = text;
+    
+    const mapIframe = document.getElementById('modalMap');
+    // Se passares um link de mapa, ele mostra o mapa. Se passares vazio '', ele esconde.
+    if (mapUrl && mapUrl !== '') {
+        mapIframe.src = mapUrl;
+        mapIframe.style.display = 'block';
+    } else {
+        mapIframe.src = '';
+        mapIframe.style.display = 'none';
+    }
+
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+    document.getElementById('modalMap').src = ''; // Limpa o mapa ao fechar
+}
+</script>
+
+</body>
+</html>
